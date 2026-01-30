@@ -131,18 +131,21 @@ const menuData = [
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Hide Loader
-    window.addEventListener('load', () => {
+    // Hide Loader - Set to exactly 6 seconds as requested
+    const hideLoader = () => {
         const loader = document.getElementById('loader-overlay');
+        if (!loader || loader.style.display === 'none') return;
+
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        document.body.classList.add('loaded'); // Trigger entrance animations
         setTimeout(() => {
-            loader.style.opacity = '0';
-            loader.style.visibility = 'hidden';
-            document.body.classList.add('loaded'); // Trigger entrance animations
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 800);
-        }, 2200); // 2.2s loading time to match bar animation + small pause
-    });
+            loader.style.display = 'none';
+        }, 800);
+    };
+
+    // Set a fixed timeout of 6 seconds
+    setTimeout(hideLoader, 6000);
 
     // Translations
     const translations = {
